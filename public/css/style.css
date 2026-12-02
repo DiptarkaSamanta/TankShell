@@ -737,10 +737,21 @@ body {
   min-height: 0;
   position: relative;
   display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+  background: radial-gradient(circle at center, #0b1630 0%, #020617 85%);
+  padding: 6px 10px;
+  overflow: hidden;
+}
+
+.arena-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at center, #0b1630 0%, #020617 85%);
-  padding: 6px;
   overflow: hidden;
 }
 
@@ -766,15 +777,12 @@ body {
 }
 
 .battle-log-panel {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  width: 245px;
-  max-height: 148px;
-  background: rgba(6, 13, 28, 0.72);
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  border-radius: 9px;
-  backdrop-filter: blur(8px);
+  flex: 0 0 248px;
+  width: 248px;
+  max-height: 100%;
+  background: rgba(6, 13, 28, 0.92);
+  border: 1.5px solid rgba(56, 189, 248, 0.28);
+  border-radius: 10px;
   z-index: 10;
   display: flex;
   flex-direction: column;
@@ -815,13 +823,25 @@ body {
 }
 
 .battle-log-list {
-  padding: 5px 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 7px 9px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   overflow-y: auto;
   font-size: 11px;
-  max-height: 142px;
+}
+
+.battle-log-list::-webkit-scrollbar {
+  width: 6px;
+}
+.battle-log-list::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.45);
+}
+.battle-log-list::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.32);
+  border-radius: 4px;
 }
 
 .log-entry {
@@ -1805,10 +1825,15 @@ body {
     flex-shrink: 0;
   }
   .battle-log-panel {
-    width: 175px;
-    max-height: 92px;
-    top: 6px;
-    left: 6px;
+    position: fixed;
+    top: 46px;
+    right: 10px;
+    left: auto;
+    width: min(260px, 78vw);
+    max-height: min(210px, 55dvh);
+    z-index: 40;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72);
   }
   .zoom-overlay {
     top: 6px;
@@ -1859,6 +1884,20 @@ body {
   .weapon-grid {
     grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
     gap: 8px;
+  }
+}
+
+@media (max-width: 960px) {
+  .battle-log-panel {
+    position: fixed;
+    top: 52px;
+    right: 10px;
+    left: auto;
+    width: min(265px, 82vw);
+    max-height: min(230px, 55dvh);
+    z-index: 40;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72);
   }
 }
 

@@ -230,27 +230,28 @@
     <!-- Compact Player Status Strip -->
     <div id="player-strip" class="player-strip"></div>
 
-    <!-- Arena Canvas -->
+    <!-- Arena Canvas & External Attack Log -->
     <div class="canvas-wrap" id="canvas-wrap">
-      <div class="arena-stage" id="arena-stage">
-        <canvas id="game-canvas" width="1600" height="900"></canvas>
-        <!-- Battle Attack Log Overlay -->
-        <div id="battle-log-panel" class="battle-log-panel">
-          <div class="battle-log-head">
-            <span>ATTACK LOG</span>
-            <div class="battle-log-actions">
-              <button id="btn-clear-log" class="log-clear-btn" title="Clear Log">Clear</button>
-              <button id="btn-close-log" class="log-clear-btn" title="Hide Log (L)">✕</button>
-            </div>
+      <aside id="battle-log-panel" class="battle-log-panel">
+        <div class="battle-log-head">
+          <span>ATTACK LOG</span>
+          <div class="battle-log-actions">
+            <button id="btn-clear-log" class="log-clear-btn" title="Clear Log">Clear</button>
+            <button id="btn-close-log" class="log-clear-btn" title="Hide Log (L)">✕</button>
           </div>
-          <div id="battle-log-list" class="battle-log-list"></div>
         </div>
-        <div class="zoom-overlay">
-          <button id="btn-zoom-out" class="btn btn-sm btn-secondary" title="Zoom Out (-)">−</button>
-          <button id="btn-zoom-reset" class="btn btn-sm btn-secondary" title="Reset Zoom (100%)">100%</button>
-          <button id="btn-zoom-in" class="btn btn-sm btn-secondary" title="Zoom In (+)">+</button>
-          <button id="btn-cam-follow" class="btn btn-sm btn-accent" title="Auto-Follow Active Tank &amp; Shell">Follow:
-            ON</button>
+        <div id="battle-log-list" class="battle-log-list"></div>
+      </aside>
+      <div class="arena-viewport" id="arena-viewport">
+        <div class="arena-stage" id="arena-stage">
+          <canvas id="game-canvas" width="1600" height="900"></canvas>
+          <div class="zoom-overlay">
+            <button id="btn-zoom-out" class="btn btn-sm btn-secondary" title="Zoom Out (-)">−</button>
+            <button id="btn-zoom-reset" class="btn btn-sm btn-secondary" title="Reset Zoom (100%)">100%</button>
+            <button id="btn-zoom-in" class="btn btn-sm btn-secondary" title="Zoom In (+)">+</button>
+            <button id="btn-cam-follow" class="btn btn-sm btn-accent" title="Auto-Follow Active Tank &amp; Shell">Follow:
+              ON</button>
+          </div>
         </div>
       </div>
     </div>

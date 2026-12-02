@@ -894,6 +894,10 @@ function startMatchLocal(players, mapIdOrCustom, seed, rules) {
   renderer.camera.autoFollow = true;
   updateZoomBadge();
   hudMapName.textContent = typeof mapIdOrCustom === 'object' ? (mapIdOrCustom.name || 'Custom Map') : getMapById(mapIdOrCustom).name;
+  if (battleLogPanel) {
+    battleLogPanel.classList.toggle('hidden', isMobileViewport());
+    syncLogToggleBtn();
+  }
   requestAnimationFrame(fitArenaStage);
   syncHudControls();
   renderPlayerStrip();
@@ -1244,6 +1248,8 @@ window.addEventListener('keydown', (evt) => {
     }
   } else if (evt.code === 'KeyL') {
     battleLogPanel.classList.toggle('hidden');
+    syncLogToggleBtn();
+    requestAnimationFrame(fitArenaStage);
   } else if (evt.code === 'Escape') {
     weaponModal.classList.add('hidden');
     weaponPreview.stop();
@@ -1254,13 +1260,23 @@ window.addEventListener('keyup', (evt) => {
   keysHeld.delete(evt.code);
 });
 
-const canvasWrapEl = document.getElementById('canvas-wrap');
+const arenaViewportEl = document.getElementById('arena-viewport');
 const arenaStageEl = document.getElementById('arena-stage');
 
+function isMobileViewport() {
+  return typeof window !== 'undefined' && (window.innerWidth <= 960 || window.innerHeight <= 580);
+}
+
+function syncLogToggleBtn() {
+  if (!btnToggleLog || !battleLogPanel) return;
+  const isOpen = !battleLogPanel.classList.contains('hidden');
+  btnToggleLog.classList.toggle('btn-accent', isOpen);
+}
+
 function fitArenaStage() {
-  if (!canvasWrapEl || !arenaStageEl) return;
-  const cw = Math.max(160, canvasWrapEl.clientWidth - 12);
-  const ch = Math.max(90, canvasWrapEl.clientHeight - 12);
+  if (!arenaViewportEl || !arenaStageEl) return;
+  const cw = Math.max(160, arenaViewportEl.clientWidth - 4);
+  const ch = Math.max(90, arenaViewportEl.clientHeight - 4);
   let w = cw;
   let h = w * (9 / 16);
   if (h > ch) {
@@ -1278,12 +1294,16 @@ if (typeof window !== 'undefined') {
 
 btnToggleLog.addEventListener('click', () => {
   battleLogPanel.classList.toggle('hidden');
+  syncLogToggleBtn();
+  requestAnimationFrame(fitArenaStage);
 });
 
 const btnCloseLog = document.getElementById('btn-close-log');
 if (btnCloseLog) {
   btnCloseLog.addEventListener('click', () => {
     battleLogPanel.classList.add('hidden');
+    syncLogToggleBtn();
+    requestAnimationFrame(fitArenaStage);
   });
 }
 
