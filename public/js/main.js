@@ -113,6 +113,7 @@ const inputPower = document.getElementById('input-power');
 const hudAngleVal = document.getElementById('hud-angle-val');
 const hudPowerVal = document.getElementById('hud-power-val');
 const selectedWeaponDot = document.getElementById('selected-weapon-dot');
+const selectedWeaponEmoji = document.getElementById('selected-weapon-emoji');
 const selectedWeaponImg = document.getElementById('selected-weapon-img');
 const selectedWeaponName = document.getElementById('selected-weapon-name');
 const btnFire = document.getElementById('btn-fire');
@@ -1008,6 +1009,9 @@ function syncHudControls() {
     const weapon = getWeaponById(active.weaponId);
     selectedWeaponDot.style.background = weapon.color;
     selectedWeaponName.textContent = weapon.name;
+    if (selectedWeaponEmoji) {
+      selectedWeaponEmoji.textContent = weapon.icon || '💥';
+    }
     if (selectedWeaponImg) {
       const url = getWeaponImageUrl(weapon.id);
       if (url) {

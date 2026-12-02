@@ -1,13 +1,11 @@
 import { WORLD_WIDTH, WORLD_HEIGHT, GRAVITY, POWER_VELOCITY_SCALE, TANK_RADIUS } from './constants.js';
 import { getWeaponById } from './weapons.js';
-import { getWeaponImageUrl } from './weaponIcons.js';
 import { drawWeaponEffect } from './weaponEffects.js';
 
 export class GameRenderer {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
-    this.weaponImageCache = new Map();
     this.camera = {
       zoom: 1.0,
       targetZoom: 1.0,
@@ -23,22 +21,6 @@ export class GameRenderer {
       r: 0.7 + Math.random() * 1.6,
       twinkle: Math.random() * Math.PI * 2,
     }));
-  }
-
-  getLoadedWeaponImage(weaponId) {
-    if (typeof Image === 'undefined' || !weaponId) return null;
-    if (!this.weaponImageCache.has(weaponId)) {
-      const url = getWeaponImageUrl(weaponId);
-      if (!url) {
-        this.weaponImageCache.set(weaponId, null);
-        return null;
-      }
-      const img = new Image();
-      img.src = url;
-      this.weaponImageCache.set(weaponId, img);
-    }
-    const cached = this.weaponImageCache.get(weaponId);
-    return cached && cached.complete && cached.naturalWidth > 0 ? cached : null;
   }
 
   setZoom(nextZoom, focusWorldX = null, focusWorldY = null) {
@@ -557,19 +539,7 @@ export class GameRenderer {
     ctx.shadowColor = p.drilling ? '#fde047' : p.color;
     ctx.shadowBlur = p.drilling ? 22 : 18;
     const r = p.weapon.behavior === 'nuke' || p.weapon.behavior === 'cluster-nuke' ? 7.5 : p.isChild ? 4.2 : 5.5;
-    const spriteImg = p.weapon ? this.getLoadedWeaponImage(p.weapon.id) : null;
-    if (spriteImg && p.behavior !== 'train') {
-      const sz = p.isChild ? 16 : 20;
-      ctx.translate(p.x, p.y);
-      ctx.beginPath();
-      ctx.arc(0, 0, sz * 0.56, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
-      ctx.fill();
-      ctx.strokeStyle = p.color || '#38bdf8';
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-      ctx.drawImage(spriteImg, -sz / 2, -sz / 2, sz, sz);
-    } else if (p.behavior === 'train') {
+    if (p.behavior === 'train') {
       ctx.translate(p.x, p.y);
       const dir = p.rollDir || (p.vx >= 0 ? 1 : -1);
       ctx.scale(dir, 1);

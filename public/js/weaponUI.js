@@ -126,9 +126,12 @@ export function buildWeaponCardMarkup(w, opts = {}) {
   const attackBadge = `<span class="attack-type-pill">${w.attackClass || 'Single'}</span>`;
   const levelPill = `<span class="level-tier-pill ${style.tierClass}">${style.label}</span>`;
   const imgUrl = getWeaponImageUrl(w.id);
-  const iconHtml = imgUrl
-    ? `<img class="weapon-icon-img" src="${imgUrl}" alt="" loading="lazy" />`
-    : `<span class="weapon-icon-glyph">${w.icon || '💥'}</span>`;
+  const iconHtml = `
+    <div class="weapon-icon-tray">
+      <span class="weapon-icon-glyph">${w.icon || '💥'}</span>
+      ${imgUrl ? `<img class="weapon-icon-img" src="${imgUrl}" alt="" loading="lazy" />` : ''}
+    </div>
+  `;
 
   const lockBadge = !unlocked && !freeMode
     ? `<span class="lock-pill" title="Locked: ${w.unlockLabel}">🔒 ${w.unlockLabel}</span>`
