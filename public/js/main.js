@@ -894,6 +894,7 @@ function startMatchLocal(players, mapIdOrCustom, seed, rules) {
   renderer.camera.autoFollow = true;
   updateZoomBadge();
   hudMapName.textContent = typeof mapIdOrCustom === 'object' ? (mapIdOrCustom.name || 'Custom Map') : getMapById(mapIdOrCustom).name;
+  requestAnimationFrame(fitArenaStage);
   syncHudControls();
   renderPlayerStrip();
 
@@ -1253,9 +1254,38 @@ window.addEventListener('keyup', (evt) => {
   keysHeld.delete(evt.code);
 });
 
+const canvasWrapEl = document.getElementById('canvas-wrap');
+const arenaStageEl = document.getElementById('arena-stage');
+
+function fitArenaStage() {
+  if (!canvasWrapEl || !arenaStageEl) return;
+  const cw = Math.max(160, canvasWrapEl.clientWidth - 12);
+  const ch = Math.max(90, canvasWrapEl.clientHeight - 12);
+  let w = cw;
+  let h = w * (9 / 16);
+  if (h > ch) {
+    h = ch;
+    w = h * (16 / 9);
+  }
+  arenaStageEl.style.width = `${Math.floor(w)}px`;
+  arenaStageEl.style.height = `${Math.floor(h)}px`;
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('resize', fitArenaStage);
+  window.addEventListener('orientationchange', () => setTimeout(fitArenaStage, 120));
+}
+
 btnToggleLog.addEventListener('click', () => {
   battleLogPanel.classList.toggle('hidden');
 });
+
+const btnCloseLog = document.getElementById('btn-close-log');
+if (btnCloseLog) {
+  btnCloseLog.addEventListener('click', () => {
+    battleLogPanel.classList.add('hidden');
+  });
+}
 
 document.getElementById('btn-clear-log').addEventListener('click', () => {
   battleLogList.innerHTML = '';
