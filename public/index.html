@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="screen-orientation" content="landscape" />
+  <title>TankShell — Artillery Arena</title>
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg" />
+  <link rel="apple-touch-icon" href="/assets/logo.jpg" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <!-- ================= LOBBY SCREEN ================= -->
+  <div id="lobby-screen" class="lobby-screen">
+    <header class="lobby-header">
+      <div class="brand">
+        <img src="/assets/logo.jpg" alt="TankShell Logo" class="brand-logo" />
+        <div>
+          <h1>TANKSHELL</h1>
+          <p class="subtitle">8-Player Destructible Artillery • 105 Maps &amp; Custom Designer • 497 Weapons</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div id="lobby-prog-badge" class="prog-pill" title="Player Level, XP &amp; Gears">
+          <strong id="prog-level-label">Lv 1</strong>
+          <div class="prog-bar-wrap">
+            <div id="prog-xp-bar" class="prog-bar-fill" style="width:0%"></div>
+          </div>
+          <span id="prog-xp-text">0 XP</span>
+          <span id="prog-gears-text" class="prog-gears">⚙ 500</span>
+        </div>
+        <div class="music-toolbox" aria-label="Music Player">
+          <span class="music-icon">🎵</span>
+          <span id="lobby-track-name" class="music-track-name">Heavy Armor Advance</span>
+          <button id="btn-lobby-bgm" class="btn btn-xs btn-accent" title="BGM On/Off">BGM: ON</button>
+          <button id="btn-lobby-pause" class="btn btn-xs btn-secondary" title="Pause / Resume Music">⏸</button>
+          <button id="btn-lobby-next" class="btn btn-xs btn-secondary" title="Next Song">⏭</button>
+          <button id="btn-lobby-loop" class="btn btn-xs btn-secondary" title="Loop All / Loop One">🔁 ALL</button>
+          <button id="btn-lobby-voldown" class="btn btn-xs btn-secondary" title="Volume Down">−</button>
+          <span id="lobby-vol-val" class="music-vol-val">40%</span>
+          <button id="btn-lobby-volup" class="btn btn-xs btn-secondary" title="Volume Up">+</button>
+        </div>
+        <button id="btn-lobby-sfx" class="btn btn-sm btn-accent" title="Weapon Sound Effects On/Off">🔊 Weapon SFX:
+          ON</button>
+        <button id="btn-weapon-encyclopedia" class="btn btn-sm btn-secondary">Armory (497)</button>
+        <button id="btn-start-match" class="btn btn-primary">LAUNCH BATTLE</button>
+      </div>
+    </header>
+
+    <main class="lobby-grid">
+      <!-- Left: Roster (Up to 8 Players & Bots) -->
+      <section class="panel roster-panel">
+        <div class="panel-head">
+          <h2>Combatants (<span id="roster-count">2</span>/8)</h2>
+          <div class="roster-quick-btns">
+            <button id="btn-add-human" class="btn btn-sm btn-secondary">+ Human</button>
+            <button id="btn-add-bot" class="btn btn-sm btn-secondary">+ Bot</button>
+            <button id="btn-fill-8" class="btn btn-sm btn-accent">Fill 8 Tanks</button>
+          </div>
+        </div>
+        <div class="roster-scroll-wrap">
+          <div id="roster-list" class="roster-list"></div>
+          <div class="roster-scroll-btns">
+            <button id="btn-roster-up" class="btn btn-sm btn-secondary roster-scroll-btn" title="Scroll Up">▲</button>
+            <button id="btn-roster-down" class="btn btn-sm btn-secondary roster-scroll-btn"
+              title="Scroll Down">▼</button>
+          </div>
+        </div>
+
+        <!-- Match Money & Loadout Budget (Equal for All Players & Bots) -->
+        <div class="money-box">
+          <div class="money-head">
+            <span class="online-title" style="margin:0;">Match Money &amp; Loadout Budget</span>
+            <span class="badge" id="money-per-player-badge">$1500 / Tank</span>
+          </div>
+          <div class="money-controls">
+            <label class="rule-item">
+              <span>Starting Money ($)</span>
+              <input id="rule-money" type="number" min="0" max="10000" step="50" value="1500" />
+            </label>
+            <label class="rule-item">
+              <span>Weapon Limit</span>
+              <input id="rule-max-weapons" type="text" value="Unlimited ($)" disabled readonly />
+            </label>
+            <label class="rule-item">
+              <span>Loadout Mode</span>
+              <select id="rule-arsenal">
+                <option value="budget">Shop / Buy Within Money</option>
+                <option value="auto_effective">Auto-Pick (High Effective + Max $)</option>
+                <option value="random">Random Loadout (Within $)</option>
+                <option value="all">Free Mode — All 497 Weapons (No Limit)</option>
+              </select>
+            </label>
+          </div>
+          <div class="money-presets">
+            <button class="btn btn-sm btn-secondary money-preset" data-money="500">$500</button>
+            <button class="btn btn-sm btn-secondary money-preset" data-money="1000">$1000</button>
+            <button class="btn btn-sm btn-secondary money-preset" data-money="1500">$1500</button>
+            <button class="btn btn-sm btn-secondary money-preset" data-money="2500">$2500</button>
+            <button class="btn btn-sm btn-secondary money-preset" data-money="5000">$5000</button>
+            <button id="btn-free-mode" class="btn btn-sm btn-secondary"
+              title="Every player &amp; bot can use all 497 weapons with no money or slot limit">🆓 Free Mode</button>
+            <button id="btn-auto-all-loadouts" class="btn btn-sm btn-accent"
+              title="Auto-fill all human loadouts with high-effectiveness weapons within budget">⚡ Auto-Fill
+              Humans</button>
+          </div>
+        </div>
+
+        <!-- Online Room Bar -->
+        <div class="online-box">
+          <div class="online-title">Online / LAN Room (Optional)</div>
+          <div class="online-controls">
+            <input id="online-name" type="text" maxlength="14" placeholder="Your Callsign" value="Commander" />
+            <button id="btn-create-room" class="btn btn-sm btn-secondary">Create Room</button>
+            <input id="join-code" type="text" maxlength="4" placeholder="CODE" class="code-input" />
+            <button id="btn-join-room" class="btn btn-sm btn-secondary">Join</button>
+          </div>
+          <div id="online-status" class="online-status">Offline / Local &amp; Bots Ready</div>
+        </div>
+      </section>
+
+      <!-- Right: Maps & Match Rules -->
+      <section class="panel maps-panel">
+        <div class="panel-head">
+          <h2>Battlefield Map (<span id="selected-map-name">Throwback</span>)</h2>
+          <div class="map-head-actions">
+            <button id="btn-open-custom-map" class="btn btn-sm btn-accent">+ Custom Map Designer</button>
+            <span id="selected-map-cat" class="badge">Classic</span>
+          </div>
+        </div>
+        <div id="map-cat-tabs" class="cat-tabs map-cat-tabs"></div>
+        <div id="map-grid" class="map-grid"></div>
+
+        <div class="rules-bar">
+          <label class="rule-item">
+            <span>Mode</span>
+            <select id="rule-mode">
+              <option value="ffa">Free-For-All</option>
+              <option value="teams">Teams (Alpha vs Bravo)</option>
+            </select>
+          </label>
+          <label class="rule-item">
+            <span>Walls</span>
+            <select id="rule-walls">
+              <option value="open">Open Sky</option>
+              <option value="bounce">Bounce Walls</option>
+              <option value="wrap">Wrap Around</option>
+            </select>
+          </label>
+          <label class="rule-item">
+            <span>Starting HP</span>
+            <select id="rule-hp">
+              <option value="100">100 HP</option>
+              <option value="150">150 HP</option>
+              <option value="200">200 HP</option>
+            </select>
+          </label>
+          <label class="rule-item">
+            <span>Armor Class</span>
+            <select id="rule-armor">
+              <option value="standard">Standard Hull</option>
+              <option value="heavy">Heavy Armor (+40 SHD, 15% Res)</option>
+              <option value="advanced">Advanced Titan (+65 SHD, 25% Res)</option>
+              <option value="recon">Agile Recon (+35 Fuel, +15 SHD)</option>
+            </select>
+          </label>
+          <label class="rule-item">
+            <span>Turn Timer</span>
+            <select id="rule-timer">
+              <option value="20">20s</option>
+              <option value="30" selected>30s</option>
+              <option value="45">45s</option>
+            </select>
+          </label>
+          <label class="rule-item check-item">
+            <input id="rule-wind" type="checkbox" checked />
+            <span>Dynamic Wind</span>
+          </label>
+          <label class="rule-item check-item">
+            <input id="rule-crates" type="checkbox" checked />
+            <span>Supply Crates</span>
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= GAME SCREEN ================= -->
+  <div id="game-screen" class="game-screen hidden">
+    <!-- Top HUD (mid-fight cockpit style) -->
+    <div class="top-hud">
+      <div class="hud-left">
+        <img src="/assets/logo.jpg" alt="TankShell" class="hud-logo" />
+        <button id="btn-back-lobby" class="btn btn-sm btn-secondary">Lobby</button>
+        <div class="map-pill" id="hud-map-name">Throwback</div>
+        <div id="turn-banner" class="turn-banner">
+          <span class="turn-dot" id="turn-dot"></span>
+          <span id="turn-label">Player 1's Turn</span>
+        </div>
+      </div>
+
+      <div class="hud-center cockpit-bar">
+        <div class="cockpit-cell">ROUND <span id="hud-round">1</span></div>
+        <div class="cockpit-cell wind-cell" id="hud-wind">WIND: CALM</div>
+        <div class="cockpit-cell timer-cell" id="hud-timer">00:30</div>
+      </div>
+
+      <div class="hud-right">
+        <div class="music-toolbox compact" aria-label="Music Player">
+          <span class="music-icon">🎵</span>
+          <span id="hud-track-name" class="music-track-name">Heavy Armor Advance</span>
+          <button id="btn-music" class="btn btn-xs btn-accent" title="BGM On/Off">BGM: ON</button>
+          <button id="btn-hud-pause" class="btn btn-xs btn-secondary" title="Pause / Resume">⏸</button>
+          <button id="btn-hud-next" class="btn btn-xs btn-secondary" title="Next Song">⏭</button>
+          <button id="btn-hud-loop" class="btn btn-xs btn-secondary" title="Loop All / Loop One">🔁 ALL</button>
+          <button id="btn-hud-voldown" class="btn btn-xs btn-secondary" title="Volume Down">−</button>
+          <span id="hud-vol-val" class="music-vol-val">40%</span>
+          <button id="btn-hud-volup" class="btn btn-xs btn-secondary" title="Volume Up">+</button>
+        </div>
+        <button id="btn-toggle-log" class="btn btn-sm btn-accent" title="Toggle Battle Attack Log (L)">📜 Log</button>
+        <button id="btn-mute" class="btn btn-sm btn-accent" title="Weapon Sound Effects On/Off">🔊 Weapon SFX:
+          ON</button>
+      </div>
+    </div>
+
+    <!-- Compact Player Status Strip -->
+    <div id="player-strip" class="player-strip"></div>
+
+    <!-- Arena Canvas -->
+    <div class="canvas-wrap">
+      <canvas id="game-canvas" width="1600" height="900"></canvas>
+      <!-- Battle Attack Log Overlay -->
+      <div id="battle-log-panel" class="battle-log-panel">
+        <div class="battle-log-head">
+          <span>ATTACK LOG</span>
+          <button id="btn-clear-log" class="log-clear-btn" title="Clear Log">Clear</button>
+        </div>
+        <div id="battle-log-list" class="battle-log-list"></div>
+      </div>
+      <div class="zoom-overlay">
+        <button id="btn-zoom-out" class="btn btn-sm btn-secondary" title="Zoom Out (-)">−</button>
+        <button id="btn-zoom-reset" class="btn btn-sm btn-secondary" title="Reset Zoom (100%)">100%</button>
+        <button id="btn-zoom-in" class="btn btn-sm btn-secondary" title="Zoom In (+)">+</button>
+        <button id="btn-cam-follow" class="btn btn-sm btn-accent" title="Auto-Follow Active Tank &amp; Shell">Follow:
+          ON</button>
+      </div>
+    </div>
+
+    <!-- Bottom Tactical Controls (mid-fight cockpit dock) -->
+    <div class="bottom-dock">
+      <div class="cockpit-module fuel-module">
+        <div class="module-top">
+          <span class="module-title">FUEL</span>
+          <span class="module-val"><span id="hud-fuel">100</span>/100</span>
+        </div>
+        <div class="fuel-drive-row">
+          <button id="btn-move-left" class="btn btn-move" title="Move Left / Back (Hold A or ←)">◀</button>
+          <div class="fuel-bar-bg">
+            <div id="hud-fuel-bar" class="fuel-bar-fill"></div>
+          </div>
+          <button id="btn-move-right" class="btn btn-move" title="Move Right / Fwd (Hold D or →)">▶</button>
+        </div>
+      </div>
+
+      <div class="cockpit-module slider-module">
+        <div class="module-top">
+          <span class="module-title">ANGLE</span>
+          <strong class="module-val" id="hud-angle-val">45°</strong>
+        </div>
+        <input id="input-angle" class="cockpit-slider" type="range" min="0" max="359" value="45" />
+      </div>
+
+      <div class="cockpit-module slider-module">
+        <div class="module-top">
+          <span class="module-title">POWER</span>
+          <strong class="module-val" id="hud-power-val">65%</strong>
+        </div>
+        <input id="input-power" class="cockpit-slider" type="range" min="5" max="100" value="65" />
+      </div>
+
+      <div class="cockpit-module weapon-module">
+        <div class="module-top">
+          <span class="module-title">WEAPON (Q)</span>
+        </div>
+        <button id="btn-open-weapons" class="weapon-selector-btn">
+          <img id="selected-weapon-img" class="hud-weapon-img hidden" alt="" />
+          <span class="weapon-dot" id="selected-weapon-dot"></span>
+          <strong id="selected-weapon-name">Shot</strong>
+          <span class="caret">▲</span>
+        </button>
+      </div>
+
+      <button id="btn-fire" class="btn btn-fire">FIRE</button>
+    </div>
+  </div>
+
+  <!-- ================= WEAPON ARMORY MODAL ================= -->
+  <div id="weapon-modal" class="modal hidden">
+    <div class="modal-card weapon-modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="weapon-modal-title">Weapon Armory</h2>
+          <p id="weapon-modal-sub" class="modal-sub">Hover any weapon to preview its live attack animation — click to
+            equip.</p>
+        </div>
+        <button id="btn-close-weapons" class="btn btn-sm btn-secondary">✕</button>
+      </div>
+
+      <!-- Shop Budget Bar (visible when buying pre-match loadout) -->
+      <div id="shop-budget-bar" class="shop-budget-bar hidden">
+        <div class="shop-stats">
+          <span>Budget: <strong id="shop-total-money">$1500</strong></span>
+          <span>Spent: <strong id="shop-spent-money">$0</strong></span>
+          <span>Remaining: <strong id="shop-left-money">$1500</strong></span>
+          <span>Weapons: <strong id="shop-slots-used">1 (Unlimited)</strong></span>
+        </div>
+        <div class="shop-actions">
+          <button id="btn-shop-auto-effective" class="btn btn-sm btn-accent">⚡ Auto-Pick Best</button>
+          <button id="btn-shop-auto-random" class="btn btn-sm btn-secondary">🎲 Randomize</button>
+          <button id="btn-shop-clear" class="btn btn-sm btn-secondary">Clear Paid</button>
+          <button id="btn-shop-done" class="btn btn-sm btn-primary">Done</button>
+        </div>
+      </div>
+
+      <!-- Hover Attack Animation Preview Bar -->
+      <div class="weapon-preview-bar">
+        <canvas id="weapon-preview-canvas" width="380" height="140"></canvas>
+        <div class="weapon-preview-info">
+          <div class="preview-title-row">
+            <strong id="preview-weapon-name">Hover a weapon card</strong>
+            <span id="preview-weapon-tier" class="tier-tag">Starter</span>
+          </div>
+          <div id="preview-weapon-stats" class="weapon-stats">Move cursor over any attack to see its animation</div>
+          <p id="preview-weapon-desc" class="weapon-desc">Every weapon features unique projectile physics, bounces,
+            drills, splits, or sky strikes.</p>
+        </div>
+      </div>
+
+      <div class="weapon-filters">
+        <div class="weapon-filter-row">
+          <input id="weapon-search" type="text"
+            placeholder="Search 497 weapons (e.g. Shot, Nuke, Portal Gun, Confuser, Health Aura...)" />
+          <select id="weapon-source-filter" class="weapon-select-filter" title="Filter by Unlock Source">
+            <option value="all">All Sources</option>
+            <option value="default">Default</option>
+            <option value="level">Level 2-100</option>
+            <option value="mission">Mission</option>
+            <option value="challenge">Challenge</option>
+            <option value="gear">Gear Shop</option>
+            <option value="special">Special</option>
+          </select>
+          <select id="weapon-level-filter" class="weapon-select-filter" title="Filter by Unlock Level">
+            <option value="all">All Levels (1–100)</option>
+            <option value="unlocked">Unlocked Only</option>
+            <option value="1">Level 1 (Starter &amp; Special)</option>
+            <option value="2-20">Levels 2 – 20 (Novice)</option>
+            <option value="21-40">Levels 21 – 40 (Veteran)</option>
+            <option value="41-60">Levels 41 – 60 (Expert)</option>
+            <option value="61-80">Levels 61 – 80 (Master)</option>
+            <option value="81-100">Levels 81 – 100 (Legend)</option>
+          </select>
+          <span id="armory-gears-badge" class="prog-gears-pill">⚙ 500 Gears</span>
+        </div>
+        <div id="weapon-cat-tabs" class="cat-tabs"></div>
+      </div>
+      <div id="weapon-grid" class="weapon-grid"></div>
+    </div>
+  </div>
+
+  <!-- ================= CUSTOM MAP DESIGNER MODAL ================= -->
+  <div id="custom-map-modal" class="modal hidden">
+    <div class="modal-card custom-map-card">
+      <div class="modal-head">
+        <div>
+          <h2>Custom Map Designer</h2>
+          <p class="modal-sub">Generate random Cave, Space, City, Jungle, or Obstacle terrain—then sculpt it with your
+            brush!</p>
+        </div>
+        <button id="btn-close-custom-map" class="btn btn-sm btn-secondary">✕</button>
+      </div>
+      <div class="custom-map-body">
+        <div class="custom-map-controls">
+          <label class="rule-item cm-span-2">
+            <span>Map Name</span>
+            <input id="cm-name" type="text" maxlength="22" placeholder="My Arena" value="My Custom Arena" />
+          </label>
+          <label class="rule-item">
+            <span>Map Style</span>
+            <select id="cm-style">
+              <option value="hills">Rolling Hills</option>
+              <option value="cave">Underground Cave</option>
+              <option value="space">Space Asteroids</option>
+              <option value="city">City Skyline</option>
+              <option value="obstacles">Obstacle Pillars</option>
+            </select>
+          </label>
+          <label class="rule-item">
+            <span>Color Theme</span>
+            <select id="cm-theme">
+              <option value="cyber">Cyber Cyan</option>
+              <option value="cave">Crystal Cave</option>
+              <option value="magma">Volcanic Magma</option>
+              <option value="space">Deep Space</option>
+              <option value="jungle">Jungle Emerald</option>
+              <option value="city">Neon Metro</option>
+              <option value="battlefield">Iron Battlefield</option>
+              <option value="desert">Desert Mesa</option>
+            </select>
+          </label>
+          <label class="rule-item">
+            <span>Terrain Design</span>
+            <select id="cm-pattern">
+              <option value="auto">Auto (Match Theme)</option>
+              <option value="veins">Glowing Magma Veins</option>
+              <option value="circuit">Cyber Circuit Grid</option>
+              <option value="crystals">Crystal Shards</option>
+              <option value="roots">Jungle Roots &amp; Vines</option>
+              <option value="bricks">City Steel &amp; Bricks</option>
+              <option value="strata">Layered Rock Strata</option>
+              <option value="smooth">Clean Smooth</option>
+            </select>
+          </label>
+          <label class="rule-item">
+            <span>Roughness (<span id="cm-rough-val">1.0</span>)</span>
+            <input id="cm-roughness" type="range" min="0.2" max="1.8" step="0.1" value="1.0" />
+          </label>
+          <label class="rule-item check-item cm-check">
+            <input id="cm-bridges" type="checkbox" checked />
+            <span>Bridge</span>
+          </label>
+          <label class="rule-item check-item cm-check">
+            <input id="cm-random-objects" type="checkbox" checked />
+            <span>Random Objects</span>
+          </label>
+          <label class="rule-item cm-span-2">
+            <span>Random Object Count (<span id="cm-obj-val">6</span>)</span>
+            <input id="cm-obj-count" type="range" min="1" max="12" step="1" value="6" />
+          </label>
+          <div class="cm-seed-row cm-span-2">
+            <button id="btn-cm-random" class="btn btn-sm btn-secondary">🎲 Randomize</button>
+            <button id="btn-cm-clear-strokes" class="btn btn-sm btn-secondary">Reset Brush</button>
+          </div>
+          <div class="cm-brush-row cm-span-2">
+            <button id="btn-brush-add" class="btn btn-sm btn-accent">+ Add Land</button>
+            <button id="btn-brush-erase" class="btn btn-sm btn-secondary">Carve</button>
+            <button id="btn-brush-spawn" class="btn btn-sm btn-secondary">📍 Spawn (<span
+                id="cm-spawn-count">0</span>/8)</button>
+            <button id="btn-cm-clear-spawns" class="btn btn-sm btn-secondary">Clear</button>
+          </div>
+          <button id="btn-cm-apply" class="btn btn-primary cm-span-2">Save &amp; Use Custom Map</button>
+        </div>
+        <div class="custom-map-preview-wrap">
+          <canvas id="custom-map-canvas" width="640" height="360"></canvas>
+          <small class="modal-sub">Left-click &amp; drag on the canvas to sculpt land or carve caves!</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= GAME OVER MODAL ================= -->
+  <div id="gameover-modal" class="modal hidden">
+    <div class="modal-card gameover-card">
+      <h2 id="winner-title">VICTORY!</h2>
+      <p id="winner-sub" class="modal-sub">Match Summary</p>
+      <div id="scoreboard" class="scoreboard"></div>
+      <div class="gameover-actions">
+        <button id="btn-rematch" class="btn btn-primary">Play Again (Same Settings)</button>
+        <button id="btn-gameover-lobby" class="btn btn-secondary">Back to Lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rotate-overlay" class="rotate-overlay">
+    <div class="rotate-card">
+      <div class="rotate-phone-glyph">📱 ↻</div>
+      <h2>Rotate Device Horizontally</h2>
+      <p>TankShell plays best in horizontal landscape view for wide battlefield aiming &amp; controls.</p>
+      <div class="rotate-actions">
+        <button id="btn-go-landscape" class="btn btn-primary">Enter Landscape Mode</button>
+        <button id="btn-dismiss-rotate" class="btn btn-sm btn-secondary">Continue Anyway</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+
+</html>

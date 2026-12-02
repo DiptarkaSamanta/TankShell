@@ -1,0 +1,24 @@
+{
+  "name": "tankshell",
+  "version": "1.1.0",
+  "description": "ShellShock Live inspired 2D destructible-terrain artillery tank game with up to 8 players/bots, 23+ themed maps & custom map designer, and 65 weapons.",
+  "main": "server.js",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "tank-game",
+    "artillery",
+    "shellshock",
+    "html5-canvas",
+    "multiplayer",
+    "websocket",
+    "destructible-terrain"
+  ],
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  }
+}
