@@ -1275,5 +1275,5 @@ test('Complete 497-Weapon Audit: zero duplicates, all behaviors handled, needler
   assert.ok(filterWeaponsList(WEAPONS, { levelRange: '61-80' }).every((w) => w.unlockLevel >= 61 && w.unlockLevel <= 80));
   assert.notEqual(getWeaponLevelStyle(getWeaponById('shot')).color, getWeaponLevelStyle(getWeaponById('imploder')).color);
   assert.ok(WEAPON_ICON_IDS.size >= 400);
-  assert.equal(getWeaponImageUrl('shot'), '/assets/weapons/shot.webp');
+  assert.equal(getWeaponImageUrl('shot'), 'assets/weapons/shot.webp');
 });

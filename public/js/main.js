@@ -639,7 +639,19 @@ document.getElementById('btn-weapon-encyclopedia').addEventListener('click', () 
 });
 
 // ================= ONLINE WEBSOCKET ROOMS =================
+const isStaticHost =
+  typeof location !== 'undefined' &&
+  (location.hostname.endsWith('github.io') || location.protocol === 'file:');
+
+if (isStaticHost && onlineStatusEl) {
+  onlineStatusEl.textContent =
+    'Static Play Ready: Solo vs Bots & Local Pass-and-Play work offline! (Deploy server.js on Render/Railway for Online Rooms)';
+}
+
 function ensureWebSocket() {
+  if (isStaticHost) {
+    return Promise.reject(new Error('Online rooms require Node server (npm start)'));
+  }
   if (ws && ws.readyState === WebSocket.OPEN) return Promise.resolve(ws);
   return new Promise((resolve, reject) => {
     const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';

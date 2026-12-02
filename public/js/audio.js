@@ -4,9 +4,9 @@
  * - Distinct weapon-specific launch, flight, bounce, split, and explosion SFX
  */
 export const MUSIC_TRACKS = [
-  { id: 'heavy-armor', name: 'Heavy Armor Advance', src: '/assets/Heavy_Armor_Advance.mp3' },
-  { id: 'tank-shell', name: 'Tank Shell', src: '/assets/Tank_Shell.mp3' },
-  { id: 'tank-shell-ii', name: 'Tank Shell II', src: '/assets/Tank_Shell_Remix.mp3' },
+  { id: 'heavy-armor', name: 'Heavy Armor Advance', src: 'assets/Heavy_Armor_Advance.mp3' },
+  { id: 'tank-shell', name: 'Tank Shell', src: 'assets/Tank_Shell.mp3' },
+  { id: 'tank-shell-ii', name: 'Tank Shell II', src: 'assets/Tank_Shell_Remix.mp3' },
 ];
 
 export class SoundFX {
