@@ -1,5 +1,7 @@
 # TankShell — 8-Player Destructible Artillery Arena
 
+**GitHub Repository:** https://github.com/DiptarkaSamanta/TankShell
+
 ![TankShell Mid-Fight](public/assets/mid-fight.jpg)
 
 A **ShellShock Live**–inspired 2D turn-based artillery tank battle game built with **HTML5 Canvas**, **ES Modules**, and a zero-dependency **Node.js HTTP + WebSocket** server. Battle with up to **8 players and AI bots** across **23 themed destructible maps** (plus a live **Custom Map Designer**) and **65 unique weapons** with match budgets, live hover attack previews, cursor-anchored zoom, and fuel-based tank movement.
@@ -39,8 +41,8 @@ A **ShellShock Live**–inspired 2D turn-based artillery tank battle game built 
 
 ### Command Line (Windows / macOS / Linux)
 ```bash
-git clone <your-repo-url>
-cd Tankshell
+git clone https://github.com/DiptarkaSamanta/TankShell.git
+cd TankShell
 npm start
 ```
 Then open **`http://localhost:3000`** in your browser. No `npm install` is required (zero external dependencies).
