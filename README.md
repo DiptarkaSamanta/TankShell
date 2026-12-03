@@ -1,6 +1,6 @@
 # TankShell — 8-Player Destructible Artillery Arena
 
-**GitHub Repository:** https://github.com/DiptarkaSamanta/TankShell
+**Play Online:** https://diptarkasamanta.github.io/TankShell/
 
 ![TankShell Mid-Fight](public/assets/mid-fight.jpg)
 
